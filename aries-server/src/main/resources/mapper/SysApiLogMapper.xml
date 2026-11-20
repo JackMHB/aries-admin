@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aries.admin.module.system.mapper.SysApiLogMapper">
+
+    <delete id="cleanApiLog">
+        DELETE FROM sys_api_log
+    </delete>
+
+    <select id="selectOverview" resultType="java.util.HashMap">
+        SELECT COUNT(1)                                                         AS total,
+               SUM(CASE WHEN status = 0 THEN 1 ELSE 0 END)                      AS successCount,
+               SUM(CASE WHEN status = 1 THEN 1 ELSE 0 END)                      AS errorCount,
+               IFNULL(ROUND(AVG(IFNULL(cost_time, 0)), 2), 0)                   AS avgCostTime
+        FROM sys_api_log
+        WHERE create_time &gt;= DATE_SUB(NOW(), INTERVAL #{hours} HOUR)
+    </select>
+
+    <select id="selectMethodStats" resultType="java.util.HashMap">
+        SELECT IFNULL(request_method, 'UNKNOWN') AS name,
+               COUNT(1)                          AS value
+        FROM sys_api_log
+        WHERE create_time &gt;= DATE_SUB(NOW(), INTERVAL #{hours} HOUR)
+        GROUP BY request_method
+        ORDER BY value DESC
+    </select>
+
+    <select id="selectStatusStats" resultType="java.util.HashMap">
+        SELECT CASE status WHEN 0 THEN '正常' WHEN 1 THEN '异常' ELSE '未知' END AS name,
+               COUNT(1)                                                         AS value
+        FROM sys_api_log
+        WHERE create_time &gt;= DATE_SUB(NOW(), INTERVAL #{hours} HOUR)
+        GROUP BY status
+        ORDER BY value DESC
+    </select>
+
+    <select id="selectHourlyTrend" resultType="java.util.HashMap">
+        SELECT DATE_FORMAT(create_time, '%Y-%m-%d %H:00')                       AS timeLabel,
+               COUNT(1)                                                         AS total,
+               SUM(CASE WHEN status = 1 THEN 1 ELSE 0 END)                      AS errorCount,
+               IFNULL(ROUND(AVG(IFNULL(cost_time, 0)), 2), 0)                   AS avgCost
+        FROM sys_api_log
+        WHERE create_time &gt;= DATE_SUB(NOW(), INTERVAL #{hours} HOUR)
+        GROUP BY DATE_FORMAT(create_time, '%Y-%m-%d %H:00')
+        ORDER BY timeLabel ASC
+    </select>
+
+    <select id="selectTopUrls" resultType="java.util.HashMap">
+        SELECT
+            CASE
+                WHEN INSTR(request_url, '?') &gt; 0 THEN SUBSTRING(request_url, 1, INSTR(request_url, '?') - 1)
+                ELSE request_url
+            END AS name,
+            COUNT(1) AS value
+        FROM sys_api_log
+        WHERE create_time &gt;= DATE_SUB(NOW(), INTERVAL #{hours} HOUR)
+        GROUP BY
+            CASE
+                WHEN INSTR(request_url, '?') &gt; 0 THEN SUBSTRING(request_url, 1, INSTR(request_url, '?') - 1)
+                ELSE request_url
+            END
+        ORDER BY value DESC
+        LIMIT #{limit}
+    </select>
+
+</mapper>

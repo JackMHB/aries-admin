@@ -1,0 +1,48 @@
+# ===== Java / Maven =====
+target/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+# ===== 本地 Maven 仓库（约 492MB，禁止入库） =====
+repository/
+
+# ===== IDE =====
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.history/
+
+# ===== 环境与密钥 =====
+.env
+.env.local
+.env.*.local
+
+# ===== 运行时产物 =====
+logs/
+upload/
+*.log
+*.log.gz
+
+# ===== 生成文档（smart-doc 编译期重新生成） =====
+aries-server/doc/
+
+# ===== 项目内部文档（wiki 不入库） =====
+wiki/
+
+# ===== 前端 =====
+node_modules/
+dist/
+*.local
+.eslintcache
+.stylelintcache
+
+# ===== 系统文件 =====
+.DS_Store
+Thumbs.db
+
+# ===== 参考稿（正式 README 已交付） =====
+README2.md

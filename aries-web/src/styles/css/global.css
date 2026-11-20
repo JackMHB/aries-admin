@@ -1,0 +1,439 @@
+@import './reset.css';
+@import './nprogress.css';
+@import './transition.css';
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+/* 全局滚动条样式优化 */
+* {
+  /* Firefox */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(156, 163, 175, 0.6) transparent;
+}
+
+/* Webkit 浏览器 (Chrome, Safari, Edge) */
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 3px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, rgba(156, 163, 175, 0.4), rgba(107, 114, 128, 0.4));
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, rgba(156, 163, 175, 0.7), rgba(107, 114, 128, 0.7));
+  transform: scale(1.1);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* 暗色模式下的滚动条 */
+.dark *::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, rgba(107, 114, 128, 0.4), rgba(75, 85, 99, 0.4));
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.dark *::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, rgba(107, 114, 128, 0.7), rgba(75, 85, 99, 0.7));
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.dark * {
+  scrollbar-color: rgba(107, 114, 128, 0.6) transparent;
+}
+
+/* 表格专用滚动条样式（未固定高度的表格横向滚动发生在 .ant-table-content，必须一并覆盖） */
+.ant-table-body::-webkit-scrollbar,
+.ant-table-content::-webkit-scrollbar {
+  width: 10px;
+  height: 12px;
+}
+
+.ant-table-body::-webkit-scrollbar-thumb,
+.ant-table-content::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.45);
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.ant-table-body::-webkit-scrollbar-thumb:hover,
+.ant-table-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.8);
+  background-clip: padding-box;
+}
+
+.ant-table-body::-webkit-scrollbar-track,
+.ant-table-content::-webkit-scrollbar-track {
+  background: rgba(148, 163, 184, 0.15);
+  border-radius: 6px;
+}
+
+.dark .ant-table-body::-webkit-scrollbar-thumb,
+.dark .ant-table-content::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.55);
+  background-clip: padding-box;
+}
+
+.dark .ant-table-body::-webkit-scrollbar-thumb:hover,
+.dark .ant-table-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(129, 140, 248, 0.9);
+  background-clip: padding-box;
+}
+
+.dark .ant-table-body::-webkit-scrollbar-track,
+.dark .ant-table-content::-webkit-scrollbar-track {
+  background: rgba(75, 85, 99, 0.35);
+}
+
+/* Firefox：表格内容区 */
+.ant-table-body,
+.ant-table-content {
+  scrollbar-width: auto;
+  scrollbar-color: rgba(59, 130, 246, 0.5) rgba(148, 163, 184, 0.15);
+}
+
+/* 组织树节点样式（dept 页 customRender tsx 渲染，无 scoped id，须全局） */
+.dept-tree-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  line-height: 22px;
+  white-space: nowrap;
+}
+
+.dept-tree-guides {
+  white-space: pre;
+  font-family: Consolas, 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 13px;
+  color: rgba(148, 163, 184, 0.55);
+}
+
+.dark .dept-tree-guides {
+  color: rgba(100, 116, 139, 0.7);
+}
+
+.dept-tree-marker {
+  display: inline-block;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.dept-tree-label {
+  letter-spacing: 0.2px;
+}
+
+.dept-tree-count {
+  font-size: 12px;
+  color: #94a3b8;
+  background: rgba(148, 163, 184, 0.12);
+  border-radius: 8px;
+  padding: 0 6px;
+  margin-left: 2px;
+  white-space: nowrap;
+}
+
+.dark .dept-tree-count {
+  color: #64748b;
+  background: rgba(100, 116, 139, 0.18);
+}
+
+/* 自绘表格横向滚动条（table-hscrollbar.ts 注入，Chromium overlay 下常驻可见） */
+.table-hscrollbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 12px;
+  background: rgba(148, 163, 184, 0.12);
+  cursor: pointer;
+  z-index: 5;
+}
+
+.table-hscrollbar-thumb {
+  height: 100%;
+  background: rgba(59, 130, 246, 0.45);
+  border-radius: 6px;
+  min-width: 32px;
+  cursor: grab;
+  transition: background 0.15s ease;
+}
+
+.table-hscrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.75);
+}
+
+.table-hscrollbar-thumb:active {
+  cursor: grabbing;
+  background: rgba(59, 130, 246, 0.9);
+}
+
+.dark .table-hscrollbar {
+  background: rgba(75, 85, 99, 0.3);
+}
+
+.dark .table-hscrollbar-thumb {
+  background: rgba(99, 102, 241, 0.55);
+}
+
+.dark .table-hscrollbar-thumb:hover {
+  background: rgba(129, 140, 248, 0.85);
+}
+
+/* 页面主要内容区域滚动条 */
+.overflow-auto::-webkit-scrollbar,
+.overflow-y-auto::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.overflow-auto::-webkit-scrollbar-thumb,
+.overflow-y-auto::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, rgba(156, 163, 175, 0.5), rgba(107, 114, 128, 0.5));
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.overflow-auto::-webkit-scrollbar-thumb:hover,
+.overflow-y-auto::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, rgba(156, 163, 175, 0.8), rgba(107, 114, 128, 0.8));
+  transform: scale(1.1);
+}
+
+.overflow-auto::-webkit-scrollbar-track,
+.overflow-y-auto::-webkit-scrollbar-track {
+  background: rgba(248, 250, 252, 0.5);
+  border-radius: 4px;
+}
+
+/* 卡片内容滚动条 */
+.card-wrapper .ant-card-body::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.card-wrapper .ant-card-body::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.3);
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+.card-wrapper .ant-card-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 85, 247, 0.6);
+  transform: scale(1.2);
+}
+
+/* ==================== 搜索表单（inline 紧凑靠左） ==================== */
+.search-form.ant-form-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 0;
+  row-gap: 12px;
+}
+
+.search-form.ant-form-inline .ant-form-item {
+  margin-inline-end: 16px !important;
+  margin-bottom: 0 !important;
+}
+
+.search-form.ant-form-inline .ant-form-item-label {
+  padding: 0 8px 0 0 !important;
+  text-align: left;
+}
+
+.search-form.ant-form-inline .ant-form-item-label > label {
+  height: 32px;
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.dark .search-form.ant-form-inline .ant-form-item-label > label {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* 统一搜索控件宽度 */
+.search-form .search-control {
+  width: 180px !important;
+}
+
+.search-form .search-control.ant-select,
+.search-form .search-control.ant-picker,
+.search-form .search-control.ant-input-number {
+  width: 180px !important;
+}
+
+/* 操作按钮跟在字段后面，不拉满整行 */
+.search-form .search-actions {
+  margin-inline-end: 0 !important;
+}
+
+.search-form .search-actions .ant-form-item-control-input-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ==================== 侧边栏菜单：浅色选中底 + 左侧指示条 ==================== */
+.ant-menu-light.ant-menu-root,
+.ant-menu-light.ant-menu-inline,
+.ant-menu-light.ant-menu-vertical,
+.menu-wrapper .ant-menu,
+.menu-wrapper {
+  --ant-menu-item-selected-bg: rgba(0, 0, 0, 0.06) !important;
+  --ant-menu-item-active-bg: rgba(0, 0, 0, 0.06) !important;
+}
+
+.ant-menu-light .ant-menu-item-selected,
+.ant-menu-light .ant-menu-item-selected:hover,
+.ant-menu-light .ant-menu-item-selected.ant-menu-item-active,
+.menu-wrapper .ant-menu-item-selected,
+.menu-wrapper .ant-menu-item-selected:hover,
+.menu-wrapper .ant-menu-item-selected.ant-menu-item-active {
+  background: rgba(0, 0, 0, 0.06) !important;
+  background-color: rgba(0, 0, 0, 0.06) !important;
+  background-image: none !important;
+  box-shadow: inset 3px 0 0 0 var(--ant-color-primary) !important;
+  font-weight: 400 !important;
+  color: var(--ant-color-primary) !important;
+}
+
+.ant-menu-light .ant-menu-item-selected .ant-menu-item-icon,
+.ant-menu-light .ant-menu-item-selected .anticon,
+.ant-menu-light .ant-menu-item-selected .ant-menu-title-content,
+.ant-menu-light .ant-menu-item-selected a,
+.menu-wrapper .ant-menu-item-selected .ant-menu-item-icon,
+.menu-wrapper .ant-menu-item-selected .anticon,
+.menu-wrapper .ant-menu-item-selected .ant-menu-title-content,
+.menu-wrapper .ant-menu-item-selected a {
+  color: var(--ant-color-primary) !important;
+  font-weight: 400 !important;
+}
+
+.ant-menu-dark .ant-menu-item-selected,
+.ant-menu-dark .ant-menu-item-selected:hover,
+.ant-menu-dark .ant-menu-item-selected.ant-menu-item-active,
+.menu-wrapper .ant-menu-dark .ant-menu-item-selected {
+  background: rgba(255, 255, 255, 0.1) !important;
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  background-image: none !important;
+  box-shadow: inset 3px 0 0 0 #fff !important;
+  font-weight: 400 !important;
+  color: #fff !important;
+}
+
+.ant-menu-dark .ant-menu-item-selected .ant-menu-item-icon,
+.ant-menu-dark .ant-menu-item-selected .anticon,
+.ant-menu-dark .ant-menu-item-selected .ant-menu-title-content {
+  color: #fff !important;
+  font-weight: 400 !important;
+}
+
+/* ==================== Alert 提示：黑色主色时不要整块深色底 ==================== */
+.ant-alert-info {
+  background: #f5f5f5 !important;
+  border: 1px solid #e8e8e8 !important;
+}
+
+.ant-alert-info .ant-alert-icon,
+.ant-alert-info .ant-alert-message {
+  color: rgba(0, 0, 0, 0.88) !important;
+}
+
+.ant-alert-info .ant-alert-description {
+  color: rgba(0, 0, 0, 0.65) !important;
+}
+
+.dark .ant-alert-info {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.dark .ant-alert-info .ant-alert-icon,
+.dark .ant-alert-info .ant-alert-message {
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.dark .ant-alert-info .ant-alert-description {
+  color: rgba(255, 255, 255, 0.65) !important;
+}
+
+/* ==================== 选中/聚焦态：不加粗 ==================== */
+
+/* 菜单选中：保持常规字重 */
+.ant-menu-item-selected,
+.ant-menu-item-selected .ant-menu-title-content,
+.ant-menu-submenu-selected > .ant-menu-submenu-title,
+.ant-menu-submenu-selected > .ant-menu-submenu-title .ant-menu-title-content {
+  font-weight: 400 !important;
+}
+
+/* 输入类控件：聚焦边框不加粗（保持 1px），弱化黑色主色下的厚重光晕 */
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-input-number,
+.ant-input-number-input,
+.ant-input-textarea textarea,
+.ant-select-selector,
+.ant-picker,
+.ant-mentions,
+.ant-cascader-picker {
+  font-weight: 400 !important;
+}
+
+.ant-input:focus,
+.ant-input-focused,
+.ant-input-affix-wrapper-focused,
+.ant-input-affix-wrapper:focus,
+.ant-input-affix-wrapper:focus-within,
+.ant-input-number-focused,
+.ant-input-number:focus,
+.ant-input-number:focus-within,
+.ant-select-focused .ant-select-selector,
+.ant-picker-focused,
+.ant-mentions-focused,
+.ant-cascader-picker-focused {
+  font-weight: 400 !important;
+  border-width: 1px !important;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* 主色聚焦边框：用半透明主色，避免纯黑边框显得过粗 */
+.ant-input:focus,
+.ant-input-focused,
+.ant-input-affix-wrapper-focused,
+.ant-input-affix-wrapper:focus,
+.ant-input-affix-wrapper:focus-within,
+.ant-input-number-focused,
+.ant-input-number:focus-within,
+.ant-select-focused .ant-select-selector,
+.ant-picker-focused {
+  border-color: color-mix(in srgb, var(--ant-color-primary) 55%, #ffffff) !important;
+}
+
+/* Tabs / 树 / 表格选中：字重保持常规 */
+.ant-tabs-tab-active .ant-tabs-tab-btn,
+.ant-tree-node-selected,
+.ant-table-row-selected > td {
+  font-weight: 400 !important;
+}

@@ -1,0 +1,224 @@
+src/layouts/base-layout/index.vue(112,6): error TS2322: Type '{ readonly value: boolean; effect: { fn: ComputedGetter<any>; effect: ...; onTrack?: (event: DebuggerEvent) => void; onTrigger?: (event: DebuggerEvent) => void; value: any; }; [ComputedRefSymbol]: true; [RefSymbol]: true; }' is not assignable to type 'boolean'.
+src/layouts/modules/global-header/index.vue(41,46): error TS2322: Type 'Ref<boolean, boolean>' is not assignable to type 'boolean'.
+src/layouts/modules/theme-drawer/modules/layout-mode.vue(25,58): error TS2322: Type '{ readonly value: boolean; effect: { fn: ComputedGetter<any>; effect: ...; onTrack?: (event: DebuggerEvent) => void; onTrigger?: (event: DebuggerEvent) => void; value: any; }; [ComputedRefSymbol]: true; [RefSymbol]: true; }' is not assignable to type 'boolean'.
+src/views/_builtin/login/modules/pwd-login.vue(51,35): error TS2345: Argument of type '"remember-login-username"' is not assignable to parameter of type 'keyof Local'.
+src/views/_builtin/login/modules/pwd-login.vue(53,5): error TS2322: Type 'string | true | ThemeSetting | Tab[] | { layout: ThemeLayoutMode; siderCollapse: boolean; }' is not assignable to type 'string'.
+src/views/_builtin/login/modules/pwd-login.vue(83,20): error TS2345: Argument of type '"remember-login-username"' is not assignable to parameter of type 'keyof Local'.
+src/views/_builtin/login/modules/pwd-login.vue(85,23): error TS2345: Argument of type '"remember-login-username"' is not assignable to parameter of type 'keyof Local'.
+src/views/manage/activity/index.vue(94,7): error TS2322: Type '"selection"' is not assignable to type '"index" | "operate" | keyof Activity'.
+src/views/manage/activity/index.vue(277,21): error TS2345: Argument of type 'Ref<TableDataWithIndex<Activity>[], TableDataWithIndex<Activity>[]>' is not assignable to parameter of type 'Ref<TableData[], TableData[]>'.
+src/views/manage/activity/index.vue(295,55): error TS2345: Argument of type 'string[]' is not assignable to parameter of type 'number[]'.
+src/views/manage/activity/index.vue(305,39): error TS2339: Property 'message' does not exist on type 'unknown'.
+src/views/manage/activity/index.vue(320,39): error TS2339: Property 'message' does not exist on type 'unknown'.
+src/views/manage/activity/index.vue(357,39): error TS2339: Property 'message' does not exist on type 'unknown'.
+src/views/manage/activitycategory/index.vue(29,7): error TS2322: Type '"selection"' is not assignable to type '"index" | "operate" | keyof ActivityCategory'.
+src/views/manage/activitycategory/index.vue(143,21): error TS2345: Argument of type 'Ref<TableDataWithIndex<ActivityCategory>[], TableDataWithIndex<ActivityCategory>[]>' is not assignable to parameter of type 'Ref<TableData[], TableData[]>'.
+src/views/manage/activitycategory/index.vue(161,63): error TS2345: Argument of type 'string[]' is not assignable to parameter of type 'number[]'.
+src/views/manage/activitycategory/index.vue(171,39): error TS2339: Property 'message' does not exist on type 'unknown'.
+src/views/manage/activitycategory/index.vue(186,39): error TS2339: Property 'message' does not exist on type 'unknown'.
+src/views/manage/activitycategory/modules/activitycategory-search.vue(79,40): error TS2345: Argument of type 'Option<EnableStatus>[]' is not assignable to parameter of type 'Option<string>[]'.
+src/views/manage/api-log/index.vue(37,9): error TS2322: Type '"selection"' is not assignable to type '"index" | "operate" | keyof ApiLog'.
+src/views/manage/api-log/index.vue(131,3): error TS2345: Argument of type 'Ref<TableDataWithIndex<ApiLog>[], TableDataWithIndex<ApiLog>[]>' is not assignable to parameter of type 'Ref<TableData[], TableData[]>'.
+src/views/manage/api-log/index.vue(143,5): error TS2322: Type 'TableDataWithIndex<ApiLog>' is not assignable to type 'TableData'.
+src/views/manage/api-log/index.vue(160,50): error TS2345: Argument of type 'string[]' is not assignable to parameter of type 'number[]'.
+src/views/manage/banner/index.vue(19,3): error TS2322: Type '(params?: BannerSearchParams) => Promise<FlatResponseData<BannerList, Response<unknown>> | { data: { current: number; size: number; total: number; records: any[]; }; error: any; }>' is not assignable to type 'TableApiFn<any, CommonSearchParams>'.
+src/views/manage/banner/index.vue(23,5): error TS2353: Object literal may only specify known properties, and 'title' does not exist in type 'CommonSearchParams'.
+src/views/manage/banner/index.vue(167,50): error TS2345: Argument of type 'string[]' is not assignable to parameter of type 'number[]'.
+src/views/manage/banner/index.vue(177,39): error TS2339: Property 'message' does not exist on type 'unknown'.
+src/views/manage/banner/index.vue(191,39): error TS2339: Property 'message' does not exist on type 'unknown'.
+src/views/manage/banner/index.vue(229,10): error TS2322: Type 'TableColumn<any>[]' is not assignable to type 'ColumnsType<any>'.
+src/views/manage/banner/modules/banner-operate-drawer.vue(172,44): error TS2339: Property 'message' does not exist on type 'unknown'.
+src/views/manage/banner/modules/banner-search.vue(109,40): error TS2345: Argument of type 'Option<EnableStatus>[]' is not assignable to parameter of type 'Option<string>[]'.
+src/views/manage/cache-list/index.vue(51,7): error TS2322: Type '"selection"' is not assignable to type '"index" | "operate" | keyof CacheItem'.
+src/views/manage/cache-list/index.vue(153,85): error TS2345: Argument of type 'Ref<TableDataWithIndex<CacheItem>[], TableDataWithIndex<CacheItem>[]>' is not assignable to parameter of type 'Ref<TableData[], TableData[]>'.
+src/views/manage/cache-list/index.vue(229,63): error TS2345: Argument of type 'number' is not assignable to parameter of type 'string'.
+src/views/manage/config/index.vue(33,7): error TS2322: Type '"selection"' is not assignable to type '"index" | "operate" | "status" | "id" | "remark" | "createTime" | "createBy" | "updateBy" | "updateTime" | "configName" | "configKey" | "configType" | "configValue"'.
+src/views/manage/config/index.vue(151,52): error TS2345: Argument of type 'string[]' is not assignable to parameter of type 'number[]'.
+src/views/manage/config/index.vue(159,43): error TS2339: Property 'message' does not exist on type 'unknown'.
+src/views/manage/dept/index.vue(26,3): error TS2322: Type '(params: CommonSearchParams) => Promise<FlatResponseData<DeptTree[], Response<unknown>>>' is not assignable to type 'TableApiFn<any, CommonSearchParams>'.
+src/views/manage/dept/index.vue(28,29): error TS2559: Type 'CommonSearchParams' has no properties in common with type '{ deptName?: string; status?: number; }'.
+src/views/manage/dept/index.vue(31,5): error TS2353: Object literal may only specify known properties, and 'deptName' does not exist in type 'CommonSearchParams'.
+src/views/manage/dept/index.vue(90,17): error TS2345: Argument of type '"common.status"' is not assignable to parameter of type 'I18nKey'.
+src/views/manage/dept/index.vue(106,17): error TS2345: Argument of type '"common.createTime"' is not assignable to parameter of type 'I18nKey'.
+src/views/manage/dept/index.vue(155,24): error TS2339: Property 'message' does not exist on type 'FlatResponseData<any, Response<unknown>>'.
+src/views/manage/dept/index.vue(155,59): error TS2345: Argument of type 'string[]' is not assignable to parameter of type 'number[]'.
+src/views/manage/dept/index.vue(172,20): error TS2339: Property 'message' does not exist on type 'FlatResponseData<any, Response<unknown>>'.
+src/views/manage/dept/index.vue(273,43): error TS2339: Property 'deptName' does not exist on type 'CommonSearchParams'.
+src/views/manage/dept/index.vue(281,43): error TS2339: Property 'status' does not exist on type 'CommonSearchParams'.
+src/views/manage/dept/index.vue(331,10): error TS2322: Type 'TableColumn<any>[]' is not assignable to type 'ColumnsType<any>'.
+src/views/manage/dept/modules/dept-operate-drawer.vue(147,53): error TS2345: Argument of type 'DeptTree[]' is not assignable to parameter of type 'Dept[]'.
+src/views/manage/dept/modules/dept-operate-drawer.vue(190,35): error TS2339: Property 'remark' does not exist on type 'Dept'.
+src/views/manage/dept/modules/dept-operate-drawer.vue(215,28): error TS2345: Argument of type 'Model' is not assignable to parameter of type 'Partial<Dept>'.
+src/views/manage/dept/modules/dept-operate-drawer.vue(217,31): error TS2345: Argument of type '{ id: number; parentId: number; deptName: string; deptCode: string; orderNum: number; leader: string; phone: string; email: string; status: string; remark: string; }' is not assignable to parameter of type 'Partial<Dept>'.
+src/views/manage/dict/index.vue(352,20): error TS2322: Type '(selectedKeysValue: string[], { node }: any) => void' is not assignable to type '(selectedKeys: Key[], info: { event: "select"; selected: boolean; node: EventDataNode; selectedNodes: DataNode[]; nativeEvent: MouseEvent; }) => void'.
+src/views/manage/dict/index.vue(353,20): error TS2322: Type '(expandedKeysValue: string[]) => void' is not assignable to type '(expandedKeys: Key[], info: { node: EventDataNode; expanded: boolean; nativeEvent: MouseEvent; }) => void'.
+src/views/manage/dict/index.vue(482,20): error TS2322: Type '({ title: string; key: string; dataIndex: string; align: string; } | { title: string; key: string; dataIndex?: undefined; align?: undefined; })[]' is not assignable to type 'ColumnsType<any>'.
+src/views/manage/dict/modules/dict-data-operate-drawer.vue(129,39): error TS2345: Argument of type '{ id: any; dictLabel: string; dictValue: string; dictType: string; dictSort: number; cssClass: string; listClass: string; isDefault: string; status: number; remark: string; }' is not assignable to parameter of type 'Partial<DictData>'.
+src/views/manage/dict/modules/dict-data-operate-drawer.vue(131,42): error TS2345: Argument of type '{ id: any; dictLabel: string; dictValue: string; dictType: string; dictSort: number; cssClass: string; listClass: string; isDefault: string; status: number; remark: string; }' is not assignable to parameter of type 'Partial<DictData>'.
+src/views/manage/dict/modules/dict-type-operate-drawer.vue(125,39): error TS2345: Argument of type '{ id: any; dictName: string; dictType: string; status: number; remark: string; }' is not assignable to parameter of type 'Partial<DictType>'.
+src/views/manage/dict/modules/dict-type-operate-drawer.vue(127,42): error TS2345: Argument of type '{ id: any; dictName: string; dictType: string; status: number; remark: string; }' is not assignable to parameter of type 'Partial<DictType>'.
+src/views/manage/dynamics/index.vue(17,3): error TS2724: '"@/service/api/post-manage"' has no exported member named 'fetchDeleteDynamicPost'. Did you mean 'fetchDeletePost'?
+src/views/manage/dynamics/index.vue(18,3): error TS2724: '"@/service/api/post-manage"' has no exported member named 'fetchGetDynamicPostList'. Did you mean 'fetchGetPostList'?
+src/views/manage/dynamics/index.vue(322,39): error TS2339: Property 'message' does not exist on type 'unknown'.
+src/views/manage/dynamics/index.vue(336,39): error TS2339: Property 'message' does not exist on type 'unknown'.
+src/views/manage/dynamics/index.vue(407,10): error TS2322: Type 'TableColumn<any>[]' is not assignable to type 'ColumnsType<any>'.
+src/views/manage/dynamics/modules/dynamics-operate-drawer.vue(21,99): error TS2322: Type '(value: number) => void' is not assignable to type '(value: SelectValue, option: DefaultOptionType | DefaultOptionType[]) => void'.
+src/views/manage/dynamics/modules/dynamics-operate-drawer.vue(120,10): error TS2305: Module '"@/service/api/post-manage"' has no exported member 'fetchAddDynamicPost'.
+src/views/manage/dynamics/modules/dynamics-operate-drawer.vue(120,31): error TS2724: '"@/service/api/post-manage"' has no exported member named 'fetchUpdateDynamicPost'. Did you mean 'fetchUpdatePost'?
+src/views/manage/dynamics/modules/dynamics-operate-drawer.vue(187,5): error TS2353: Object literal may only specify known properties, and 'video' does not exist in type 'Post'.
+src/views/manage/dynamics/modules/dynamics-operate-drawer.vue(207,64): error TS2769: No overload matches this call.
+src/views/manage/dynamics/modules/dynamics-operate-drawer.vue(398,15): error TS2339: Property 'video' does not exist on type 'Post'.
+src/views/manage/dynamics/modules/dynamics-operate-drawer.vue(399,35): error TS2339: Property 'video' does not exist on type 'Post'.
+src/views/manage/dynamics/modules/dynamics-operate-drawer.vue(404,20): error TS2339: Property 'video' does not exist on type 'Post'.
+src/views/manage/dynamics/modules/dynamics-search.vue(75,46): error TS2339: Property 'createTime' does not exist on type 'PostSearchParams'.
+src/views/manage/file-manage/index.vue(29,7): error TS2322: Type '"selection"' is not assignable to type '"index" | "operate" | keyof FileInfo'.
+src/views/manage/file-manage/index.vue(45,7): error TS2322: Type '"thumbnail"' is not assignable to type '"index" | "operate" | keyof FileInfo'.
+src/views/manage/file-manage/index.vue(137,83): error TS2345: Argument of type 'Ref<TableDataWithIndex<FileInfo>[], TableDataWithIndex<FileInfo>[]>' is not assignable to parameter of type 'Ref<TableData[], TableData[]>'.
+src/views/manage/file-manage/index.vue(276,46): error TS2345: Argument of type 'string[]' is not assignable to parameter of type 'number[]'.
+src/views/manage/job/index.vue(34,5): error TS2322: Type 'string' is not assignable to type 'never'.
+src/views/manage/job/index.vue(35,5): error TS2322: Type 'string' is not assignable to type 'never'.
+src/views/manage/job/index.vue(36,5): error TS2322: Type 'null' is not assignable to type 'never'.
+src/views/manage/job/index.vue(80,43): error TS2339: Property 'cronExpression' does not exist on type 'never'.
+src/views/manage/job/index.vue(83,27): error TS2339: Property 'cronExpression' does not exist on type 'never'.
+src/views/manage/job/index.vue(96,27): error TS2339: Property 'status' does not exist on type 'never'.
+src/views/manage/job/index.vue(99,11): error TS2322: Type '(checked: boolean) => Promise<void>' is not assignable to type '(checked: CheckedType, e: Event) => void'.
+src/views/manage/job/index.vue(118,80): error TS2339: Property 'id' does not exist on type 'never'.
+src/views/manage/job/index.vue(127,95): error TS2339: Property 'id' does not exist on type 'never'.
+src/views/manage/job/index.vue(174,14): error TS2345: Argument of type 'number' is not assignable to parameter of type 'never'.
+src/views/manage/job/index.vue(182,37): error TS2339: Property 'jobName' does not exist on type 'never'.
+src/views/manage/job/index.vue(184,65): error TS2339: Property 'id' does not exist on type 'never'.
+src/views/manage/job/index.vue(201,36): error TS2339: Property 'jobName' does not exist on type 'never'.
+src/views/manage/job/index.vue(203,56): error TS2339: Property 'id' does not exist on type 'never'.
+src/views/manage/job/index.vue(203,78): error TS2339: Property 'jobGroup' does not exist on type 'never'.
+src/views/manage/job/index.vue(212,31): error TS2339: Property 'jobName' does not exist on type 'never'.
+src/views/manage/job/index.vue(213,32): error TS2339: Property 'jobGroup' does not exist on type 'never'.
+src/views/manage/job/index.vue(226,47): error TS2345: Argument of type 'string[]' is not assignable to parameter of type 'number[]'.
+src/views/manage/job/index.vue(352,10): error TS2322: Type 'TableColumn<never>[]' is not assignable to type 'ColumnsType<any>'.
+src/views/manage/job/modules/job-log-drawer.vue(29,5): error TS2322: Type 'string' is not assignable to type 'never'.
+src/views/manage/job/modules/job-log-drawer.vue(30,5): error TS2322: Type 'string' is not assignable to type 'never'.
+src/views/manage/job/modules/job-log-drawer.vue(31,5): error TS2322: Type 'string' is not assignable to type 'never'.
+src/views/manage/job/modules/job-log-drawer.vue(73,28): error TS2339: Property 'status' does not exist on type 'never'.
+src/views/manage/job/modules/job-log-drawer.vue(73,74): error TS2339: Property 'status' does not exist on type 'never'.
+src/views/manage/job/modules/job-log-drawer.vue(91,74): error TS2339: Property 'id' does not exist on type 'never'.
+src/views/manage/job/modules/job-log-drawer.vue(103,56): error TS2345: Argument of type 'null' is not assignable to parameter of type 'never'.
+src/views/manage/job/modules/job-log-drawer.vue(106,14): error TS2339: Property 'value' does not exist on type 'never'.
+src/views/manage/job/modules/job-log-drawer.vue(146,5): error TS2322: Type 'string' is not assignable to type 'never'.
+src/views/manage/job/modules/job-log-drawer.vue(147,5): error TS2322: Type 'string' is not assignable to type 'never'.
+src/views/manage/job/modules/job-log-drawer.vue(160,8): error TS2322: Type 'TableColumn<never>[]' is not assignable to type 'ColumnsType<any>'.
+src/views/manage/job/modules/job-log-drawer.vue(172,68): error TS2339: Property 'jobName' does not exist on type 'never'.
+src/views/manage/job/modules/job-log-drawer.vue(173,68): error TS2339: Property 'jobGroup' does not exist on type 'never'.
+src/views/manage/job/modules/job-log-drawer.vue(174,68): error TS2339: Property 'invokeTarget' does not exist on type 'never'.
+src/views/manage/job/modules/job-log-drawer.vue(175,68): error TS2339: Property 'jobMessage' does not exist on type 'never'.
+src/views/manage/job/modules/job-log-drawer.vue(178,25): error TS2339: Property 'status' does not exist on type 'never'.
+src/views/manage/job/modules/job-log-drawer.vue(180,68): error TS2339: Property 'createTime' does not exist on type 'never'.
+src/views/manage/job/modules/job-log-drawer.vue(181,31): error TS2339: Property 'exceptionInfo' does not exist on type 'never'.
+src/views/manage/job/modules/job-log-drawer.vue(183,99): error TS2339: Property 'exceptionInfo' does not exist on type 'never'.
+src/views/manage/job/modules/job-operate-drawer.vue(43,5): error TS2322: Type 'string' is not assignable to type 'never'.
+src/views/manage/job/modules/job-operate-drawer.vue(44,5): error TS2322: Type 'string' is not assignable to type 'never'.
+src/views/manage/job/modules/job-operate-drawer.vue(45,5): error TS2322: Type 'string' is not assignable to type 'never'.
+src/views/manage/job/modules/job-operate-drawer.vue(46,5): error TS2322: Type 'string' is not assignable to type 'never'.
+src/views/manage/job/modules/job-operate-drawer.vue(47,5): error TS2322: Type 'string' is not assignable to type 'never'.
+src/views/manage/job/modules/job-operate-drawer.vue(48,5): error TS2322: Type 'string' is not assignable to type 'never'.
+src/views/manage/job/modules/job-operate-drawer.vue(49,5): error TS2322: Type 'string' is not assignable to type 'never'.
+src/views/manage/job/modules/job-operate-drawer.vue(50,5): error TS2322: Type 'string' is not assignable to type 'never'.
+src/views/manage/job/modules/job-operate-drawer.vue(97,3): error TS2322: Type 'string' is not assignable to type 'never'.
+src/views/manage/job/modules/job-operate-drawer.vue(102,54): error TS2339: Property 'id' does not exist on type 'never'.
+src/views/manage/job/modules/job-operate-drawer.vue(103,35): error TS2339: Property 'id' does not exist on type 'never'.
+src/views/manage/job/modules/job-operate-drawer.vue(106,25): error TS2339: Property 'jobName' does not exist on type 'never'.
+src/views/manage/job/modules/job-operate-drawer.vue(107,26): error TS2339: Property 'jobGroup' does not exist on type 'never'.
+src/views/manage/job/modules/job-operate-drawer.vue(108,30): error TS2339: Property 'invokeTarget' does not exist on type 'never'.
+src/views/manage/job/modules/job-operate-drawer.vue(109,32): error TS2339: Property 'cronExpression' does not exist on type 'never'.
+src/views/manage/job/modules/job-operate-drawer.vue(110,31): error TS2339: Property 'misfirePolicy' does not exist on type 'never'.
+src/views/manage/job/modules/job-operate-drawer.vue(111,28): error TS2339: Property 'concurrent' does not exist on type 'never'.
+src/views/manage/job/modules/job-operate-drawer.vue(112,24): error TS2339: Property 'status' does not exist on type 'never'.
+src/views/manage/job/modules/job-operate-drawer.vue(113,24): error TS2339: Property 'remark' does not exist on type 'never'.
+src/views/manage/job/modules/job-operate-drawer.vue(128,19): error TS2345: Argument of type 'Model' is not assignable to parameter of type 'never'.
+src/views/manage/job/modules/job-operate-drawer.vue(129,22): error TS2345: Argument of type '{ id: any; status: never; remark: never; jobName: never; jobGroup: never; invokeTarget: never; cronExpression: never; misfirePolicy: never; concurrent: never; }' is not assignable to parameter of type 'never'.
+src/views/manage/job/modules/job-operate-drawer.vue(129,53): error TS2339: Property 'id' does not exist on type 'never'.
+src/views/manage/job/modules/job-operate-drawer.vue(154,42): error TS2322: Type '{ jobName: { required: boolean; message: string; trigger: string; }[]; jobGroup: { required: boolean; message: string; trigger: string; }[]; invokeTarget: ({ required: boolean; message: string; trigger: string; max?: undefined; } | { ...; })[]; cronExpression: ({ ...; } | { ...; })[]; }' is not assignable to type '{ [k: string]: RuleObject | RuleObject[]; }'.
+src/views/manage/job/modules/job-operate-drawer.vue(182,16): error TS2322: Type '(val: string) => void' is not assignable to type '(value: SelectValue, option: DefaultOptionType | DefaultOptionType[]) => void'.
+src/views/manage/login-log/index.vue(31,7): error TS2322: Type '"selection"' is not assignable to type '"index" | "operate" | keyof LoginLog'.
+src/views/manage/login-log/index.vue(127,3): error TS2345: Argument of type 'Ref<TableDataWithIndex<LoginLog>[], TableDataWithIndex<LoginLog>[]>' is not assignable to parameter of type 'Ref<TableData[], TableData[]>'.
+src/views/manage/login-log/index.vue(135,5): error TS2322: Type 'TableDataWithIndex<LoginLog>' is not assignable to type 'TableData'.
+src/views/manage/login-log/index.vue(154,54): error TS2345: Argument of type 'string[]' is not assignable to parameter of type 'number[]'.
+src/views/manage/login-log/index.vue(334,53): error TS2322: Type 'TableData' is not assignable to type '{ id?: number; userName?: string; ipaddr?: string; loginLocation?: string; browser?: string; os?: string; status?: string; msg?: string; loginTime?: string; }'.
+src/views/manage/menu/index.vue(25,7): error TS2322: Type 'MenuTree[]' is not assignable to type 'Menu[] | { id: number; createBy: string; createTime: string; updateBy: string; updateTime: string; status: EnableStatus; parentId: number; menuType: MenuType; ... 23 more ...; query?: { ...; }[]; }[]'.
+src/views/manage/menu/index.vue(109,24): error TS2339: Property 'message' does not exist on type 'FlatResponseData<any, Response<unknown>>'.
+src/views/manage/menu/index.vue(127,18): error TS2339: Property 'message' does not exist on type 'FlatResponseData<any, Response<unknown>>'.
+src/views/manage/menu/index.vue(232,26): error TS2367: This comparison appears to be unintentional because the types 'string' and 'number' have no overlap.
+src/views/manage/menu/index.vue(232,73): error TS2367: This comparison appears to be unintentional because the types 'string' and 'number' have no overlap.
+src/views/manage/menu/index.vue(444,10): error TS2322: Type '({ title: string; dataIndex: string; key: string; width: number; align?: undefined; customRender?: undefined; fixed?: undefined; } | { title: string; dataIndex: string; key: string; width: number; align: string; customRender: ({ record }: { ...; }) => "-" | Element; fixed?: undefined; } | { ...; } | { ...; })[]' is not assignable to type 'ColumnsType<any>'.
+src/views/manage/menu/index.vue(452,10): error TS2322: Type '{ selectedRowKeys: number[]; onChange: (selectedRowKeys: number[]) => void; columnWidth: number; }' is not assignable to type 'TableRowSelection<any>'.
+src/views/manage/menu/modules/menu-operate-drawer.vue(61,3): error TS2344: Type '"icon" | "i18nKey" | "keepAlive" | "constant" | "href" | "hideInMenu" | "activeMenu" | "multiTab" | "fixedIndexInTab" | "visible" | "status" | "parentId" | "menuType" | "menuName" | ... 9 more ... | "menuTypeFlag"' does not satisfy the constraint '"icon" | "i18nKey" | "keepAlive" | "constant" | "order" | "href" | "hideInMenu" | "activeMenu" | "multiTab" | "fixedIndexInTab" | "query" | "visible" | "status" | "id" | "parentId" | ... 16 more ... | "menuSort"'.
+src/views/manage/menu/modules/menu-operate-drawer.vue(112,5): error TS2322: Type 'string' is not assignable to type 'EnableStatus'.
+src/views/manage/menu/modules/menu-operate-drawer.vue(122,5): error TS2322: Type 'number' is not assignable to type 'string'.
+src/views/manage/menu/modules/menu-operate-drawer.vue(123,5): error TS2322: Type 'number' is not assignable to type 'string'.
+src/views/manage/menu/modules/menu-operate-drawer.vue(124,5): error TS2322: Type 'number' is not assignable to type 'string'.
+src/views/manage/menu/modules/menu-operate-drawer.vue(156,33): error TS2367: This comparison appears to be unintentional because the types 'MenuType' and '"2"' have no overlap.
+src/views/manage/menu/modules/menu-operate-drawer.vue(229,53): error TS2345: Argument of type 'MenuTree[]' is not assignable to parameter of type 'Menu[]'.
+src/views/manage/menu/modules/menu-operate-drawer.vue(376,7): error TS2322: Type 'number' is not assignable to type 'string'.
+src/views/manage/menu/modules/menu-operate-drawer.vue(377,7): error TS2322: Type 'number' is not assignable to type 'string'.
+src/views/manage/menu/modules/menu-operate-drawer.vue(386,14): error TS2339: Property 'id' does not exist on type '{ icon: string; i18nKey?: I18nKey; keepAlive?: boolean; constant?: boolean; href?: string; hideInMenu?: boolean; activeMenu?: keyof RouteMap; multiTab?: boolean; fixedIndexInTab?: number; ... 20 more ...; orderNum: number; }'.
+src/views/manage/menu/modules/menu-operate-drawer.vue(725,33): error TS2322: Type 'unknown' is not assignable to type 'string | number'.
+src/views/manage/menu/modules/menu-operate-modal.vue(91,5): error TS2322: Type '"1"' is not assignable to type 'MenuType'.
+src/views/manage/menu/modules/menu-operate-modal.vue(103,5): error TS2322: Type 'string' is not assignable to type 'EnableStatus'.
+src/views/manage/menu/modules/menu-operate-modal.vue(141,33): error TS2367: This comparison appears to be unintentional because the types 'MenuType' and '"2"' have no overlap.
+src/views/manage/operation-log/index.vue(33,9): error TS2322: Type '"selection"' is not assignable to type '"index" | "operate" | keyof OperLog'.
+src/views/manage/operation-log/index.vue(128,3): error TS2345: Argument of type 'Ref<TableDataWithIndex<OperLog>[], TableDataWithIndex<OperLog>[]>' is not assignable to parameter of type 'Ref<TableData[], TableData[]>'.
+src/views/manage/operation-log/index.vue(136,5): error TS2322: Type 'TableDataWithIndex<OperLog>' is not assignable to type 'TableData'.
+src/views/manage/operation-log/index.vue(176,51): error TS2345: Argument of type 'string[]' is not assignable to parameter of type 'number[]'.
+src/views/manage/oss-config/index.vue(30,7): error TS2322: Type '"selection"' is not assignable to type '"index" | "operate" | keyof OssConfig'.
+src/views/manage/oss-config/index.vue(121,21): error TS2345: Argument of type 'Ref<TableDataWithIndex<OssConfig>[], TableDataWithIndex<OssConfig>[]>' is not assignable to parameter of type 'Ref<TableData[], TableData[]>'.
+src/views/manage/oss-config/index.vue(173,51): error TS2345: Argument of type 'string[]' is not assignable to parameter of type 'number[]'.
+src/views/manage/oss-config/index.vue(276,8): error TS2741: Property 'configKey' is missing in type '{ id: number; createBy: string; createTime: string; updateBy: string; updateTime: string; status: EnableStatus; }' but required in type 'OssConfig'.
+src/views/manage/post/index.vue(34,7): error TS2322: Type '"selection"' is not assignable to type '"index" | "operate" | "status" | "id" | "remark" | "createTime" | "createBy" | "updateBy" | "updateTime" | "postName" | "postCode" | "postSort"'.
+src/views/manage/post/index.vue(146,50): error TS2345: Argument of type 'string[]' is not assignable to parameter of type 'number[]'.
+src/views/manage/post/index.vue(153,43): error TS2339: Property 'message' does not exist on type 'unknown'.
+src/views/manage/post/modules/post-operate-drawer.vue(63,5): error TS2322: Type 'string' is not assignable to type 'EnableStatus'.
+src/views/manage/post/modules/post-search.vue(82,40): error TS2345: Argument of type 'Option<EnableStatus>[]' is not assignable to parameter of type 'Option<string>[]'.
+src/views/manage/role/index.vue(34,7): error TS2322: Type '"selection"' is not assignable to type '"index" | "operate" | "status" | "roleName" | "roleCode" | "id" | "description" | "createTime" | "roleKey" | "createBy" | "updateBy" | "updateTime" | "roleSort" | "dataScope" | "menuCheckStrictly" | "deptCheckStrictly"'.
+src/views/manage/role/index.vue(62,17): error TS2345: Argument of type '"page.manage.role.roleKey"' is not assignable to parameter of type 'I18nKey'.
+src/views/manage/role/index.vue(175,50): error TS2345: Argument of type 'string[]' is not assignable to parameter of type 'number[]'.
+src/views/manage/role/index.vue(185,39): error TS2339: Property 'message' does not exist on type 'unknown'.
+src/views/manage/role/index.vue(193,22): error TS2339: Property 'isSystem' does not exist on type 'TableDataWithIndex<Role>'.
+src/views/manage/role/index.vue(206,39): error TS2339: Property 'message' does not exist on type 'unknown'.
+src/views/manage/role/modules/button-auth-modal.vue(42,36): error TS2339: Property 'buttonCode' does not exist on type 'Menu'.
+src/views/manage/role/modules/data-auth-modal.vue(26,53): error TS2345: Argument of type '"page.manage.role.dataAuth"' is not assignable to parameter of type 'I18nKey'.
+src/views/manage/role/modules/role-operate-drawer.vue(61,3): error TS2344: Type '"status" | "roleName" | "roleCode" | "description" | "remark" | "roleKey" | "roleSort" | "dataScope" | "menuCheckStrictly" | "deptCheckStrictly" | "isSystem"' does not satisfy the constraint '"status" | "roleName" | "roleCode" | "id" | "description" | "createTime" | "roleKey" | "createBy" | "updateBy" | "updateTime" | "roleSort" | "dataScope" | "menuCheckStrictly" | "deptCheckStrictly"'.
+src/views/manage/role/modules/role-operate-drawer.vue(82,5): error TS2322: Type 'number' is not assignable to type 'string'.
+src/views/manage/role/modules/role-operate-drawer.vue(83,5): error TS2322: Type 'number' is not assignable to type 'boolean'.
+src/views/manage/role/modules/role-operate-drawer.vue(84,5): error TS2322: Type 'number' is not assignable to type 'boolean'.
+src/views/manage/role/modules/role-operate-drawer.vue(115,48): error TS2339: Property 'isSystem' does not exist on type 'Role'.
+src/views/manage/role/modules/role-operate-drawer.vue(136,28): error TS2339: Property 'remark' does not exist on type 'Role'.
+src/views/manage/role/modules/role-operate-drawer.vue(137,37): error TS2339: Property 'isSystem' does not exist on type 'Role'.
+src/views/manage/role/modules/role-operate-drawer.vue(165,28): error TS2345: Argument of type '{ menuCheckStrictly: number; deptCheckStrictly: number; status: Api.Common.EnableStatus; roleName: string; roleCode: string; description: string; remark: unknown; roleKey: string; roleSort: number; dataScope: string; isSystem: unknown; }' is not assignable to parameter of type 'Partial<Role>'.
+src/views/manage/role/modules/role-operate-drawer.vue(167,31): error TS2345: Argument of type '{ id: number; menuCheckStrictly: number; deptCheckStrictly: number; status: Api.Common.EnableStatus; roleName: string; roleCode: string; description: string; remark: unknown; roleKey: string; roleSort: number; dataScope: string; isSystem: unknown; }' is not assignable to parameter of type 'Partial<Role>'.
+src/views/manage/role/modules/role-operate-drawer.vue(278,25): error TS2367: This comparison appears to be unintentional because the types 'boolean' and 'number' have no overlap.
+src/views/manage/role/modules/role-operate-drawer.vue(281,34): error TS2322: Type 'number' is not assignable to type 'boolean'.
+src/views/manage/role/modules/role-operate-drawer.vue(293,25): error TS2367: This comparison appears to be unintentional because the types 'boolean' and 'number' have no overlap.
+src/views/manage/role/modules/role-operate-drawer.vue(296,34): error TS2322: Type 'number' is not assignable to type 'boolean'.
+src/views/manage/role/modules/role-operate-drawer.vue(307,28): error TS2322: Type 'unknown' is not assignable to type 'string | number'.
+src/views/manage/topic/index.vue(20,3): error TS2322: Type '(params: TopicSearchParams) => Promise<FlatResponseData<TopicList, Response<unknown>>>' is not assignable to type 'TableApiFn<any, CommonSearchParams>'.
+src/views/manage/topic/index.vue(22,5): error TS2353: Object literal may only specify known properties, and 'pageNumber' does not exist in type 'CommonSearchParams'.
+src/views/manage/topic/index.vue(207,51): error TS2345: Argument of type 'string[]' is not assignable to parameter of type 'number[]'.
+src/views/manage/topic/index.vue(217,39): error TS2339: Property 'message' does not exist on type 'unknown'.
+src/views/manage/topic/index.vue(232,39): error TS2339: Property 'message' does not exist on type 'unknown'.
+src/views/manage/topic/index.vue(270,18): error TS2339: Property 'pageNumber' does not exist on type 'CommonSearchParams'.
+src/views/manage/topic/index.vue(271,18): error TS2339: Property 'pageSize' does not exist on type 'CommonSearchParams'.
+src/views/manage/topic/index.vue(281,26): error TS2559: Type 'CommonSearchParams' has no properties in common with type 'TopicSearchParams'.
+src/views/manage/topic/index.vue(294,10): error TS2322: Type 'TableColumn<any>[]' is not assignable to type 'ColumnsType<any>'.
+src/views/manage/topic/modules/topic-operate-drawer.vue(145,23): error TS2339: Property 'id' does not exist on type '{ icon?: string; status?: number; name?: string; color?: string; description?: string; isHot?: number; isOfficial?: number; category?: string; sortOrder?: number; coverImage?: string; }'.
+src/views/manage/user/index.vue(35,7): error TS2322: Type '"selection"' is not assignable to type '"index" | "operate" | "status" | "gender" | "id" | "phone" | "email" | "username" | "nickname" | "avatar" | "remark" | "createTime" | "createBy" | "updateBy" | "updateTime" | "deptIds" | "deptName" | "roleIds" | "postIds"'.
+src/views/manage/user/index.vue(160,48): error TS2345: Argument of type 'string[]' is not assignable to parameter of type 'number[]'.
+src/views/manage/user/index.vue(170,39): error TS2339: Property 'message' does not exist on type 'unknown'.
+src/views/manage/user/index.vue(192,39): error TS2339: Property 'message' does not exist on type 'unknown'.
+src/views/manage/user/modules/user-operate-drawer.vue(83,64): error TS2769: No overload matches this call.
+src/views/manage/user/modules/user-operate-drawer.vue(102,25): error TS2339: Property 'nickName' does not exist on type '{ userName: ({ pattern: RegExp; message: string; trigger: "change"; } | { required: boolean; message: string; })[]; phone: ({ pattern: RegExp; message: string; trigger: "change"; } | { ...; })[]; pwd: ({ ...; } | { ...; })[]; code: ({ ...; } | { ...; })[]; email: ({ ...; } | { ...; })[]; }'.
+src/views/manage/user/modules/user-search.vue(109,40): error TS2345: Argument of type 'Option<EnableStatus>[]' is not assignable to parameter of type 'Option<string>[]'.
+src/views/manage/user/modules/user-search.vue(118,40): error TS2345: Argument of type 'Option<UserGender>[]' is not assignable to parameter of type 'Option<string>[]'.
+src/views/user-center/modules/user-profile-drawer.vue(75,25): error TS2339: Property 'nickName' does not exist on type '{ userName: ({ pattern: RegExp; message: string; trigger: "change"; } | { required: boolean; message: string; })[]; phone: ({ pattern: RegExp; message: string; trigger: "change"; } | { ...; })[]; pwd: ({ ...; } | { ...; })[]; code: ({ ...; } | { ...; })[]; email: ({ ...; } | { ...; })[]; }'.
+src/views/user-center/modules/user-profile-drawer.vue(184,18): error TS2339: Property 'id' does not exist on type 'UserInfo'.
+src/views/user-center/modules/user-profile-drawer.vue(192,24): error TS2339: Property 'birthday' does not exist on type 'UserInfo'.
+src/views/user-center/modules/user-profile-drawer.vue(214,7): error TS2322: Type 'number' is not assignable to type 'UserGender'.
+src/views/user-center/modules/user-profile-drawer.vue(294,14): error TS2322: Type '{ nickname: any; realName: ({ required: boolean; message: string; trigger: string; min?: undefined; max?: undefined; } | { min: number; max: number; message: string; trigger: string; required?: undefined; })[]; phone: { ...; }[]; email: ({ ...; } | { ...; })[]; }' is not assignable to type '{ [k: string]: RuleObject | RuleObject[]; }'.
+src/views/user-center/modules/user-profile-drawer.vue(389,14): error TS2322: Type '{ oldPassword: { required: boolean; message: string; trigger: string; }[]; newPassword: ({ required: boolean; message: string; trigger: string; min?: undefined; max?: undefined; } | { min: number; max: number; message: string; trigger: string; required?: undefined; })[]; confirmPassword: ({ ...; } | { ...; })[]; }' is not assignable to type '{ [k: string]: RuleObject | RuleObject[]; }'.

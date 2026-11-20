@@ -1,0 +1,209 @@
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+  servlet:
+    context-path: /
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+spring:
+  application:
+    name: aries-admin
+  main:
+    keep-alive: true
+  # 虚拟线程（Java 21）
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:aries_admin}?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    druid:
+      # 连接池（Pool 大小 CPU 核数×2 + 磁盘数量级）
+      initial-size: 5
+      min-idle: 5
+      max-active: 20
+      max-wait: 60000
+      time-between-eviction-runs-millis: 60000
+      min-evictable-idle-time-millis: 300000
+      validation-query: SELECT 1
+      test-while-idle: true
+      test-on-borrow: false
+      test-on-return: false
+      pool-prepared-statements: true
+      max-pool-prepared-statement-per-connection-size: 20
+      filters: stat,wall
+      filter:
+        stat:
+          enabled: true
+          db-type: mysql
+          log-slow-sql: true
+          slow-sql-millis: 500
+        wall:
+          enabled: true
+          db-type: mysql
+          config:
+            multi-statement-allow: true
+      # Druid 监控页（凭据必须 .env 注入）
+      stat-view-servlet:
+        enabled: ${DRUID_CONSOLE_ENABLED:true}
+        url-pattern: /druid/*
+        reset-enable: false
+        login-username: ${DRUID_USERNAME:admin}
+        login-password: ${DRUID_PASSWORD:changeme}
+        allow: 127.0.0.1
+      web-stat-filter:
+        enabled: true
+        url-pattern: /*
+        exclusions: "*.js,*.gif,*.jpg,*.png,*.css,*.ico,/druid/*"
+        session-stat-enable: true
+      aop-patterns: com.aries.admin.service.*
+
+  # Redis（环境差异全部走 .env）
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: ${REDIS_DATABASE:10}
+      timeout: 10000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-wait: -1ms
+          max-idle: 8
+          min-idle: 0
+
+  # 文件上传
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+  # 异步任务优雅停机
+  task:
+    execution:
+      shutdown:
+        await-termination: true
+        await-termination-period: 30s
+
+  # Quartz 定时任务（内存 JobStore，单实例前提）
+  quartz:
+    job-store-type: memory
+    properties:
+      org.quartz.scheduler.instanceName: AriesScheduler
+      org.quartz.threadPool.threadCount: 5
+
+# MyBatis-Plus
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+    call-setters-on-nulls: true
+    jdbc-type-for-null: 'null'
+  mapper-locations: classpath*:/mapper/**/*.xml
+  global-config:
+    banner: false
+    db-config:
+      logic-delete-field: isDeleted
+      logic-delete-value: 1
+      logic-normal-value: 0
+
+# 日志（MDC traceId 贯通）
+logging:
+  level:
+    com.aries.admin: debug
+    com.aries.admin.common.listener: debug
+    com.aries.admin.config: info
+    com.aries.admin.common.aspect.OperationLogAspect: DEBUG
+    com.aries.admin.common.service.AsyncOperationLogService: DEBUG
+    com.mybatisflex: debug
+    org.springframework.jdbc: debug
+    root: info
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level [traceId=%X{traceId}] %logger{50} - %msg%n"
+  logback:
+    rollingpolicy:
+      max-file-size: 50MB
+      max-history: 7
+
+# Sa-Token（登录前白名单：无文档端点）
+sa-token:
+  token-name: Authorization
+  timeout: 2592000
+  active-timeout: -1
+  is-concurrent: true
+  is-share: true
+  token-style: uuid
+  is-log: true
+  is-read-cookie: false
+  is-read-header: true
+  token-prefix: Bearer
+  exclude-paths:
+    # 认证相关接口
+    - /api/v1/auth/**
+    # 公开系统配置
+    - /api/v1/system/settings/public
+    # 静态资源
+    - /admin/**
+    - /static/**
+    - /public/**
+    - /webjars/**
+    - /favicon.ico
+    # Druid 监控（自带登录，不走 Sa-Token）
+    - /druid/**
+    # 健康检查
+    - /actuator/**
+    - /health
+    # 错误页面
+    - /error
+    # 测试接口
+    - /test/**
+
+# SQL 日志页（仅 dev 启用，凭据必须 .env 注入）
+sql-log:
+  enabled: ${SQL_LOG_ENABLED:false}
+  username: ${SQL_LOG_USERNAME:arieslog}
+  password: ${SQL_LOG_PASSWORD:}
+
+# 微信小程序配置（仅管理端预留）
+wechat:
+  miniprogram:
+    appid: ${WECHAT_MINI_APPID:}
+    secret: ${WECHAT_MINI_SECRET:}
+
+# 启动信息
+startup:
+  info:
+    mode: simple
+    show-system-info: false
+    show-banner: true
+
+# 文件上传（allowed-types ）
+file:
+  upload:
+    path: ./upload
+    default-config: minio
+    max-size: 10485760
+    allowed-types: jpg,jpeg,png,gif,bmp,doc,docx,xls,xlsx,ppt,pptx,pdf,txt,zip,rar
+
+# 生产只读模式（演示环境用，.env 控制）
+aries:
+  production:
+    read-only:
+      enabled: ${READ_ONLY_ENABLED:false}
+      message: "演示环境，不允许进行增删改操作，如需测试请联系管理员"
+
+# Actuator（仅暴露 health/info/metrics）
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
