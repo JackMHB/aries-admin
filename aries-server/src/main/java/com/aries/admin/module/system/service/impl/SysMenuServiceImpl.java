@@ -6,7 +6,7 @@ import com.aries.admin.module.system.entity.SysMenu;
 import com.aries.admin.module.system.mapper.SysMenuMapper;
 import com.aries.admin.module.system.mapper.SysRoleMenuMapper;
 import com.aries.admin.module.system.service.ISysMenuService;
-import com.aries.admin.module.base.service.impl.BaseServiceImpl;
+import com.aries.admin.framework.base.service.impl.BaseServiceImpl;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import lombok.extern.slf4j.Slf4j;

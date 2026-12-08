@@ -3,7 +3,7 @@ package com.aries.admin.module.system.service.impl;
 import com.aries.admin.common.quartz.constant.ScheduleConstants;
 import com.aries.admin.common.quartz.util.JobInvokeUtil;
 import com.aries.admin.common.quartz.util.ScheduleUtils;
-import com.aries.admin.module.base.service.impl.BaseServiceImpl;
+import com.aries.admin.framework.base.service.impl.BaseServiceImpl;
 import com.aries.admin.module.system.entity.SysJob;
 import com.aries.admin.module.system.service.ISysJobService;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;

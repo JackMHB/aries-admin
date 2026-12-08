@@ -6,7 +6,7 @@ import com.aries.admin.common.datatracer.annotation.DataTracerFieldDict;
 import com.aries.admin.common.datatracer.annotation.DataTracerFieldLabel;
 import com.aries.admin.common.json.DataMasking;
 import com.aries.admin.common.json.DataMaskingType;
-import com.aries.admin.module.base.entity.BaseEntity;
+import com.aries.admin.framework.base.entity.BaseEntity;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;

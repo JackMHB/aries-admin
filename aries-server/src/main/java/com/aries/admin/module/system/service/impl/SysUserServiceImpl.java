@@ -16,7 +16,7 @@ import com.aries.admin.module.system.mapper.SysUserPostMapper;
 import com.aries.admin.module.system.mapper.SysRoleMapper;
 import com.aries.admin.module.system.mapper.SysUserRoleMapper;
 import com.aries.admin.module.system.service.ISysUserService;
-import com.aries.admin.module.base.service.impl.BaseServiceImpl;
+import com.aries.admin.framework.base.service.impl.BaseServiceImpl;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import lombok.extern.slf4j.Slf4j;

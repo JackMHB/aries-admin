@@ -2,7 +2,7 @@ package com.aries.admin.module.system.service.impl;
 
 import lombok.RequiredArgsConstructor;
 
-import com.aries.admin.module.base.service.impl.BaseServiceImpl;
+import com.aries.admin.framework.base.service.impl.BaseServiceImpl;
 import com.aries.admin.module.system.dto.ApiLogStatsVO;
 import com.aries.admin.module.system.entity.SysApiLog;
 import com.aries.admin.module.system.mapper.SysApiLogMapper;

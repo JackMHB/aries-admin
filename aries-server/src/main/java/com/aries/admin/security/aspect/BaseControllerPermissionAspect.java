@@ -2,7 +2,8 @@ package com.aries.admin.security.aspect;
 
 import cn.dev33.satoken.stp.StpUtil;
 import com.aries.admin.common.annotation.PermissionModule;
-import com.aries.admin.module.base.controller.BaseController;
+import com.aries.admin.common.annotation.RequiresPermission;
+import com.aries.admin.framework.base.controller.BaseController;
 import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.annotation.Aspect;
@@ -125,6 +126,13 @@ public class BaseControllerPermissionAspect {
 
         // 公开接口（如登录页拉取站点配置）无需登录与权限
         if (isPublicEndpoint(method)) {
+            return;
+        }
+
+        // 显式注解优先：@RequiresPermission 直接指定权限后缀，跳过方法名推导
+        RequiresPermission explicit = method.getAnnotation(RequiresPermission.class);
+        if (explicit != null) {
+            checkPermission(module, explicit.value());
             return;
         }
 

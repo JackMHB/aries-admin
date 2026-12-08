@@ -1,6 +1,6 @@
 package com.aries.admin.module.system.mapper;
 
-import com.aries.admin.module.base.mapper.BasePlusMapper;
+import com.aries.admin.framework.base.mapper.BasePlusMapper;
 import com.aries.admin.module.system.entity.SysPost;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;

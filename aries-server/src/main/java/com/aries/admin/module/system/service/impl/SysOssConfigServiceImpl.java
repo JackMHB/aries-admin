@@ -2,7 +2,7 @@ package com.aries.admin.module.system.service.impl;
 
 import lombok.RequiredArgsConstructor;
 
-import com.aries.admin.module.base.service.impl.BaseServiceImpl;
+import com.aries.admin.framework.base.service.impl.BaseServiceImpl;
 import com.aries.admin.module.system.entity.SysOssConfig;
 import com.aries.admin.common.oss.factory.FileUploadStrategyFactory;
 import com.aries.admin.common.oss.strategy.FileUploadStrategy;
@@ -10,7 +10,7 @@ import com.aries.admin.module.system.mapper.SysOssConfigMapper;
 import com.aries.admin.module.system.service.ISysOssConfigService;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.aries.admin.module.base.service.impl.BaseServiceImpl;
+import com.aries.admin.framework.base.service.impl.BaseServiceImpl;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CacheConfig;

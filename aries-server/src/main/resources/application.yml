@@ -105,7 +105,7 @@ mybatis-plus:
     cache-enabled: false
     call-setters-on-nulls: true
     jdbc-type-for-null: 'null'
-  mapper-locations: classpath*:/mapper/**/*.xml
+  mapper-locations: classpath*:com/aries/admin/module/system/mapper/*.xml
   global-config:
     banner: false
     db-config:

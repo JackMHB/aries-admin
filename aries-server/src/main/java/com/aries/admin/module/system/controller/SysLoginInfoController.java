@@ -2,7 +2,7 @@ package com.aries.admin.module.system.controller;
 
 import lombok.RequiredArgsConstructor;
 
-import com.aries.admin.module.base.controller.BaseController;
+import com.aries.admin.framework.base.controller.BaseController;
 import com.aries.admin.module.system.entity.SysLoginInfo;
 import com.aries.admin.common.result.Result;
 import com.aries.admin.common.util.ExcelUtils;

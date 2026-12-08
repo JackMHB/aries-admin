@@ -1,8 +1,8 @@
-package com.aries.admin.module.base.service.impl;
+package com.aries.admin.framework.base.service.impl;
 
 import lombok.RequiredArgsConstructor;
 
-import com.aries.admin.module.base.service.BaseService;
+import com.aries.admin.framework.base.service.BaseService;
 import com.baomidou.mybatisplus.core.conditions.Wrapper;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;

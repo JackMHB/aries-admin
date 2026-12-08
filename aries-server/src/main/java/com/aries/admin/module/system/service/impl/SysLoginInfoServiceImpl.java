@@ -6,7 +6,7 @@ import com.aries.admin.module.system.entity.SysLoginInfo;
 import com.aries.admin.common.util.UserAgentUtils;
 import com.aries.admin.module.system.mapper.SysLoginInfoMapper;
 import com.aries.admin.module.system.service.ISysLoginInfoService;
-import com.aries.admin.module.base.service.impl.BaseServiceImpl;
+import com.aries.admin.framework.base.service.impl.BaseServiceImpl;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import org.springframework.beans.factory.annotation.Autowired;

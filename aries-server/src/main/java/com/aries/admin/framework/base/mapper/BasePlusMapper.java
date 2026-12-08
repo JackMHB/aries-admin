@@ -1,4 +1,4 @@
-package com.aries.admin.module.base.mapper;
+package com.aries.admin.framework.base.mapper;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;

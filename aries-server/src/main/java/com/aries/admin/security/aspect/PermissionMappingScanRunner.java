@@ -1,7 +1,7 @@
 package com.aries.admin.security.aspect;
 
 import com.aries.admin.common.annotation.PermissionModule;
-import com.aries.admin.module.base.controller.BaseController;
+import com.aries.admin.framework.base.controller.BaseController;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.SmartInitializingSingleton;

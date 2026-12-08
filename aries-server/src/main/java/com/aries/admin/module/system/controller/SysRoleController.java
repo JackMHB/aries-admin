@@ -2,7 +2,7 @@ package com.aries.admin.module.system.controller;
 
 import lombok.RequiredArgsConstructor;
 
-import com.aries.admin.module.base.controller.BaseController;
+import com.aries.admin.framework.base.controller.BaseController;
 import com.aries.admin.module.system.entity.SysRole;
 import com.aries.admin.common.result.Result;
 import com.aries.admin.common.annotation.OperationLog;

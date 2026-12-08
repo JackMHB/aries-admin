@@ -1,7 +1,7 @@
-package com.aries.admin.module.base.controller;
+package com.aries.admin.framework.base.controller;
 
 import com.aries.admin.common.result.Result;
-import com.aries.admin.module.base.service.BaseService;
+import com.aries.admin.framework.base.service.BaseService;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;

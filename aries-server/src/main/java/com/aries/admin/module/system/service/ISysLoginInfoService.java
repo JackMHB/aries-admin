@@ -1,7 +1,7 @@
 package com.aries.admin.module.system.service;
 
 import com.aries.admin.module.system.entity.SysLoginInfo;
-import com.aries.admin.module.base.service.BaseService;
+import com.aries.admin.framework.base.service.BaseService;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 
 import java.util.List;

@@ -3,7 +3,7 @@ package com.aries.admin.module.system.controller;
 import com.aries.admin.common.result.Result;
 import com.aries.admin.common.annotation.OperationLog;
 import com.aries.admin.common.enums.BusinessType;
-import com.aries.admin.module.base.controller.BaseController;
+import com.aries.admin.framework.base.controller.BaseController;
 import com.aries.admin.module.system.entity.SysJob;
 import com.aries.admin.module.system.service.ISysJobService;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;

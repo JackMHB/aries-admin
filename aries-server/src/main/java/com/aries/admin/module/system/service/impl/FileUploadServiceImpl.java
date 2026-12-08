@@ -3,7 +3,7 @@ package com.aries.admin.module.system.service.impl;
 import org.springframework.util.StringUtils;
 import lombok.RequiredArgsConstructor;
 
-import com.aries.admin.module.base.service.impl.BaseServiceImpl;
+import com.aries.admin.framework.base.service.impl.BaseServiceImpl;
 import com.aries.admin.common.response.FileUploadResult;
 import com.aries.admin.module.system.entity.SysOss;
 import com.aries.admin.module.system.entity.SysOssConfig;

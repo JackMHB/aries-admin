@@ -1,6 +1,6 @@
 package com.aries.admin.module.system.service.impl;
 
-import com.aries.admin.module.base.service.impl.BaseServiceImpl;
+import com.aries.admin.framework.base.service.impl.BaseServiceImpl;
 import com.aries.admin.module.system.entity.SysJobLog;
 import com.aries.admin.module.system.mapper.SysJobLogMapper;
 import com.aries.admin.module.system.service.ISysJobLogService;

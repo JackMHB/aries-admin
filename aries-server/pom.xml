@@ -246,6 +246,19 @@
     <build>
         <finalName>aries-admin</finalName>
 
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+            </resource>
+            <!-- Mapper XML 与 Mapper 接口同包放置 -->
+            <resource>
+                <directory>src/main/java</directory>
+                <includes>
+                    <include>**/*.xml</include>
+                </includes>
+            </resource>
+        </resources>
+
         <plugins>
             <!-- Spring Boot 打包 -->
             <plugin>

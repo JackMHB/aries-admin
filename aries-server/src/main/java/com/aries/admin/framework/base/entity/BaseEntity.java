@@ -1,4 +1,4 @@
-package com.aries.admin.module.base.entity;
+package com.aries.admin.framework.base.entity;
 
 import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.fasterxml.jackson.annotation.JsonFormat;

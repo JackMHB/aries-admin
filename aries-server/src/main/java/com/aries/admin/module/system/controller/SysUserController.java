@@ -3,7 +3,7 @@ package com.aries.admin.module.system.controller;
 import lombok.RequiredArgsConstructor;
 
 import cn.dev33.satoken.annotation.SaCheckPermission;
-import com.aries.admin.module.base.controller.BaseController;
+import com.aries.admin.framework.base.controller.BaseController;
 import com.aries.admin.module.system.entity.SysUser;
 import com.aries.admin.common.result.Result;
 import com.aries.admin.common.enums.BusinessType;

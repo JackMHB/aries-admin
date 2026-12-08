@@ -1,6 +1,6 @@
 package com.aries.admin.module.system.mapper;
 
-import com.aries.admin.module.base.mapper.BasePlusMapper;
+import com.aries.admin.framework.base.mapper.BasePlusMapper;
 import com.aries.admin.module.system.entity.SysHeartbeatRecord;
 import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;

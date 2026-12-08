@@ -1,4 +1,4 @@
-package com.aries.admin.module.base.service;
+package com.aries.admin.framework.base.service;
 
 import com.baomidou.mybatisplus.core.conditions.Wrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * 通用服务接口（MyBatis-Plus 版）
- * 定义基础增删改查契约，由 {@link com.aries.admin.module.base.service.impl.BaseServiceImpl} 实现
+ * 定义基础增删改查契约，由 {@link com.aries.admin.framework.base.service.impl.BaseServiceImpl} 实现
  *
  * @param <T> 实体类型
  * @author aries

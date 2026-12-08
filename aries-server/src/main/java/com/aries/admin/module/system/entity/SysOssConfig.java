@@ -1,6 +1,6 @@
 package com.aries.admin.module.system.entity;
 
-import com.aries.admin.module.base.entity.BaseEntity;
+import com.aries.admin.framework.base.entity.BaseEntity;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
